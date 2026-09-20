@@ -1,0 +1,1 @@
+"""Yandex Realty ingestion implementation."""
