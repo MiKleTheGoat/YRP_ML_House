@@ -12,4 +12,3 @@ python -m pip install -r requirements-dev.txt
 
 После editable-установки пакет `yrp_ml_house` доступен из CLI, pytest,
 FastAPI и Celery без ручной настройки `PYTHONPATH`.
-
