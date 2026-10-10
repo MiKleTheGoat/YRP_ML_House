@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${YRP_DB_DATABASE:?Set YRP_DB_DATABASE in .env}
+      POSTGRES_USER: ${YRP_DB_USER:?Set YRP_DB_USER in .env}
+      POSTGRES_PASSWORD: ${YRP_DB_PASSWORD:?Set YRP_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${YRP_DB_PORT:-5433}:5432"
+    volumes:
+      - yrp_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  yrp_postgres_data:
